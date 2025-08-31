@@ -1,0 +1,75 @@
+<style>
+    .namerror,.emailerror,.passerror{
+        color: red;
+        display: none;
+    }
+    .box{
+        align-items: center;
+        display: flex;
+        right: 100px;
+        padding-left: 500px;
+        padding-top: 200px;
+
+    }
+    
+</style>
+<div class="box">
+    <form>
+        <h1>Registration Form</h1>
+        <h3>
+            Name    : <input type="text" placeholder="Name" id="name" class="input">
+            <span class="namerror">Name Must contain Only Alphabets</span>
+        </h3>
+        <h3>
+            Email   : <input type="text" placeholder="Email" id="email" class="input">
+            <span class="emailerror">please provide valid email Address</span>
+        </h3>
+        <h3>
+            Password: <input type="text" placeholder="password" id="password" class="input">
+            <span class="passerror">Password Must Contain only 6numbers</span>
+        </h3>
+        <input type="Submit" id="Submit">
+    </form>
+</div>
+<script>
+    var Submit = document.getElementById("Submit")
+    Submit.addEventListener("click", function () {
+        event.preventDefault()
+
+        var nameregex = /^[a-zA-Z]+$/
+        var emailregex = /^[a-zA-Z0-9]+@gmail.com/
+        var passregex = /^\d{6}$/
+
+        var name = document.getElementById("name")
+        var email = document.getElementById("email")
+        var password = document.getElementById("password")
+
+        var validate = true
+
+        if (!nameregex.test(name.value)) {
+            document.querySelector(".namerror").style.display = "inline"
+            validate = false
+        }
+        else {
+            document.querySelector(".namerror").style.display = "none"
+        }
+        if (!emailregex.test(email.value)) {
+            document.querySelector(".emailerror").style.display = "inline"
+            validate = false
+        }
+        else {
+            document.querySelector(".emailerror").style.display = "none"
+        }
+        if (!passregex.test(password.value)) {
+            document.querySelector(".passerror").style.display = "inline"
+            validate = false
+        }
+        else {
+            document.querySelector(".passerror").style.display = "none"
+        }
+
+        if (validate == true) {
+            alert("Form Submitted Succesfully")
+        }
+    })
+</script>
